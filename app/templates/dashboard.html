@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord | RestoManager{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">APERÇU GÉNÉRAL</span>
+        <h1>Tableau de bord</h1>
+        <p>Suivez l'activité quotidienne de votre restaurant.</p>
+    </div>
+
+    <div class="date-box">
+        <span>DATE DU JOUR</span>
+        <strong id="current-date">Chargement...</strong>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Chiffre d'affaires</span>
+                <span class="stat-icon orange">DA</span>
+            </div>
+            <h2>0 DA</h2>
+            <small>Ventes du jour</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Commandes</span>
+                <span class="stat-icon blue">≡</span>
+            </div>
+            <h2>0</h2>
+            <small>Commandes enregistrées</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Stock faible</span>
+                <span class="stat-icon red">!</span>
+            </div>
+            <h2>0</h2>
+            <small>Ingrédients à surveiller</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Plats disponibles</span>
+                <span class="stat-icon green">✓</span>
+            </div>
+            <h2>0</h2>
+            <small>Plats dans la carte</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+        <div class="content-card">
+            <div class="card-heading">
+                <div>
+                    <h5>Bienvenue dans RestoManager</h5>
+                    <p>Votre espace de pilotage du restaurant.</p>
+                </div>
+            </div>
+
+            <div class="welcome-panel">
+                <div>
+                    <span class="eyebrow">GESTION INTELLIGENTE</span>
+                    <h2>Tout votre restaurant,<br>au même endroit.</h2>
+                    <p>
+                        Gérez les achats, le stock, les recettes,
+                        les ventes et la rentabilité de vos plats.
+                    </p>
+
+                    <a href="{{ url_for('main.dishes') }}"
+                       class="btn btn-primary-custom">
+                        Découvrir la carte
+                    </a>
+                </div>
+
+                <div class="welcome-illustration">
+                    🍽️
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card">
+            <div class="card-heading">
+                <div>
+                    <h5>Accès rapide</h5>
+                    <p>Fonctionnalités principales</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <a href="{{ url_for('main.dishes') }}">
+                    <span class="quick-icon">🍲</span>
+                    <span>
+                        <strong>Gestion des plats</strong>
+                        <small>Consulter la carte</small>
+                    </span>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="{{ url_for('main.login') }}">
+                    <span class="quick-icon">🔐</span>
+                    <span>
+                        <strong>Connexion</strong>
+                        <small>Accéder à son compte</small>
+                    </span>
+                    <span class="arrow">›</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

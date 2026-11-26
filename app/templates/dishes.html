@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Carte & Plats | RestoManager{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">RESTAURATION</span>
+        <h1>Carte & Plats</h1>
+        <p>Gérez les plats proposés par votre restaurant.</p>
+    </div>
+
+    <button class="btn btn-primary-custom" disabled>
+        + Ajouter un plat
+    </button>
+</div>
+
+<div class="content-card">
+
+    <div class="card-heading">
+        <div>
+            <h5>Catalogue des plats</h5>
+            <p>Les plats seront chargés depuis la base de données.</p>
+        </div>
+    </div>
+
+    <div class="empty-state">
+        <div class="empty-icon">🍽️</div>
+
+        <h4>Aucun plat pour le moment</h4>
+
+        <p>
+            Les plats pourront être ajoutés lorsque
+            la base de données sera configurée.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

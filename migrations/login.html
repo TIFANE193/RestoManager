@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Connexion | RestoManager{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="login-logo">R</div>
+
+        <span class="eyebrow">ESPACE SÉCURISÉ</span>
+        <h1>Bienvenue</h1>
+        <p class="login-description">
+            Connectez-vous pour gérer votre restaurant.
+        </p>
+
+        <form method="POST" action="#">
+
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    Adresse e-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="nom@restaurant.com"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">
+                    Mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom w-100">
+                Se connecter
+            </button>
+
+        </form>
+
+        <div class="login-note">
+            La vérification des comptes sera activée
+            lors de l'étape authentification.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
