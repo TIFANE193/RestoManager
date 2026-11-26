@@ -10,6 +10,9 @@ def create_app():
 
     app.config.from_object(Config)
 
+    # Import des modèles pour que Flask-Migrate les détecte
+    from app.models import Dish
+
     # Initialisation de la base de données
     db.init_app(app)
 
