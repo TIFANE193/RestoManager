@@ -24,4 +24,9 @@ def create_app():
 
     app.register_blueprint(main_bp)
 
+    # Enregistrement des routes des plats
+    from app.routes.dishes import dishes_bp
+
+    app.register_blueprint(dishes_bp)
+
     return app
