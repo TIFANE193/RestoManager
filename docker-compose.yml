@@ -8,10 +8,7 @@ services:
     environment:
       POSTGRES_DB: restomanager
       POSTGRES_USER: resto_user
-      POSTGRES_PASSWORD: resto_password
-
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -21,6 +18,26 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  web:
+    image: belala/restomanager:v1.0
+    container_name: resto-web
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_URL: postgresql://resto_user:${POSTGRES_PASSWORD}@db:5432/restomanager
+
+    ports:
+      - "5000:5000"
+
+    command: >
+      sh -c "flask --app run.py db upgrade &&
+             gunicorn --bind 0.0.0.0:5000 --workers 2 run:app"
 
 volumes:
   postgres_data:
